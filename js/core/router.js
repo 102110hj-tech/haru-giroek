@@ -44,6 +44,8 @@ async function show(name, params, dir, first = false) {
 
   const el = await screen.render(params, nav);
   el.classList.add('screen');
+  // 처음 화면(영상)을 뺀 모든 화면은 펼친 일기장 위에 놓입니다 (screen.noBook 이면 빼기)
+  if (!screen.noBook) { el.classList.add('book-screen'); el.prepend(bookBackground()); }
   if (dir === 'back') el.classList.add('back-in');
 
   const old = currentEl;
@@ -85,5 +87,37 @@ export function h(tag, props, ...children) {
     if (c == null || c === false) continue;
     el.append(c instanceof Node ? c : document.createTextNode(String(c)));
   }
+  return el;
+}
+
+// ----- 펼친 일기장 배경 (꾸밈만, 누를 수 없음) -----
+// 표지, 왼쪽 줄 공책 + 오른쪽 모눈 공책, 가운데 스프링, 마스킹 테이프, 클립, 책갈피 끈, 옆 색인 탭, 연필 낙서
+const DOODLE = {
+  star: '<svg viewBox="0 0 40 40"><path d="M20 4l4.5 10.5L36 16l-8.6 7.6L30 35l-10-6-10 6 2.6-11.4L4 16l11.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  spark: '<svg viewBox="0 0 40 40"><path d="M20 4v32M4 20h32M9 9l22 22M31 9L9 31" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  cloud: '<svg viewBox="0 0 90 50"><path d="M20 42h52a14 14 0 0 0 0-28 20 20 0 0 0-37-4A15 15 0 0 0 20 42z" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  plane: '<svg viewBox="0 0 90 70"><path d="M86 4L6 34l26 8 6 22 12-16 20 10z M32 42l54-38" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M38 64c-14 4-26 0-34-6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6"/></svg>',
+  clip: '<svg viewBox="0 0 40 100"><path d="M28 30V78a10 10 0 0 1-20 0V22a14 14 0 0 1 28 0v54" fill="none" stroke="#a89a8c" stroke-width="4" stroke-linecap="round"/><path d="M28 30V78a10 10 0 0 1-20 0V22a14 14 0 0 1 28 0v54" fill="none" stroke="#e9e2da" stroke-width="1.5" stroke-linecap="round"/></svg>',
+};
+function bookBackground() {
+  const el = document.createElement('div');
+  el.className = 'book-bg';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `
+    <div class="book-cover"></div>
+    <div class="book-tab t1"></div><div class="book-tab t2"></div>
+    <div class="book-page left"></div>
+    <div class="book-page right"></div>
+    <div class="book-spine"></div>
+    <div class="book-rings"><i></i><i></i><i></i></div>
+    <div class="book-ribbon"></div>
+    <div class="book-tape a"></div><div class="book-tape b"></div>
+    <div class="book-doodle star">${DOODLE.star}</div>
+    <div class="book-doodle spark">${DOODLE.spark}</div>
+    <div class="book-doodle cloud1">${DOODLE.cloud}</div>
+    <div class="book-doodle cloud2">${DOODLE.cloud}</div>
+    <div class="book-doodle star2">${DOODLE.star}</div>
+    <div class="book-doodle plane">${DOODLE.plane}</div>
+    <div class="book-clip">${DOODLE.clip}</div>`;
   return el;
 }

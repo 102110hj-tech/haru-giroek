@@ -224,6 +224,7 @@ export const wrapup = {
       const d = await get('drafts', 'current');           // 그날 고치던 임시본도 정리
       if (d?.date === e.date) await discardDraft();
       el.replaceChildren(
+        el.querySelector(".book-bg"),                    // 일기장 배경은 남겨요
         h('div.screen-body',
           h('p.title', '🌙'),
           h('h1.subtitle', `${prettyDate(e.date)} 일기를 정리했어요.`),
