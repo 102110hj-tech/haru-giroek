@@ -54,6 +54,7 @@ export const blanks = {
 
 // ----- 더 쓰고 싶은 말 (D-04): 150자, 건너뛸 수 있음 -----
 export const write = {
+  layout: { book: 'page', fill: true },          // 글 쓰는 칸을 크게 쓰려고 일기장을 화면 가득
   async render() {
     const d = current();
     await update({ step: 'write' });
