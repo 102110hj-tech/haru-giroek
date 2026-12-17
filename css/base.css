@@ -398,3 +398,52 @@ input, textarea { user-select: text; font: inherit; color: inherit; }
 .wrap-q { margin: 0; font-weight: 700; }
 .wrap-card .hint, .wrap-confirm .hint { text-align: left; }
 .entry-review { margin: 0; color: var(--text-soft); font-weight: 700; }
+
+/* ======================= 처음 화면: 배경 영상 ======================= */
+/* 영상(1280×720, 16:9) 속 [시작하기] 자리: 가로 40.6%~59.4%, 세로 54.9%~69.4%.
+   .home-stage 를 16:9로 화면에 꽉 차게(cover) 두고, 그 안에서 % 와 cqh(무대 높이의 1%)로 배치해
+   가로·세로 어느 화면에서도 인사 카드가 영상 속 버튼을 정확히 덮습니다. */
+.home { padding: 0; overflow: hidden; background: #fbeae4; }
+.home-stage {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: max(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9;
+  container-type: size;
+}
+.home-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.home-card {
+  position: absolute; left: 50%; top: 51.5%; transform: translateX(-50%);
+  min-width: 36cqh; min-height: 19cqh; max-width: calc(100vw - 32px);
+  padding: 2.2cqh 3.2cqh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6cqh;
+  background: rgba(255, 250, 247, 0.9);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 3px solid #f5c6d3; border-radius: 4cqh;
+  box-shadow: 0 1cqh 3cqh rgba(196, 120, 140, 0.25);
+}
+.home-hello { margin: 0; font-size: 5.2cqh; line-height: 1.15; font-weight: 900; color: #6b4a5a; white-space: nowrap; }
+.home-state { margin: 0; font-size: 2.4cqh; font-weight: 700; color: var(--text-soft); text-align: center; }
+.home-card .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4cqh; }
+.home-card .btn {
+  min-height: 7.2cqh; padding: 0 3cqh; font-size: 2.8cqh; border-radius: 999px;
+  border: 3px solid #e8cde8; background: #fff; color: #5a4250;
+  box-shadow: 0 0.5cqh 0 #ecd6e6;
+}
+.home-card .btn:active { transform: translateY(0.4cqh); box-shadow: 0 0.1cqh 0 #ecd6e6; }
+.home-card .btn-primary {
+  background: linear-gradient(180deg, #d4708f, #bf5878); border-color: #b4506f; color: #fff;
+  box-shadow: 0 0.5cqh 0 #9c4560;
+}
+.home-card .btn-primary:active { box-shadow: 0 0.1cqh 0 #9c4560; }
+.home-date {
+  position: absolute; top: 14px; left: 16px; padding: 6px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75); font-weight: 700; font-size: var(--fs-sm); color: var(--text-soft);
+}
+.home .teacher-lock { background: rgba(255, 255, 255, 0.5); opacity: 0.4; }
+.home .quiet-mark { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .home-video { animation: none; } }
+/* 세로 화면에서는 무대가 커져서(cqh가 커짐) 글자·버튼이 지나치게 커지지 않게 위 한계를 둡니다. 가로(1280×800)는 그대로. */
+.home-hello { font-size: min(5.2cqh, 46px); }
+.home-state { font-size: min(2.4cqh, 21px); }
+.home-card { gap: min(1.6cqh, 14px); padding: min(2.2cqh, 20px) min(3.2cqh, 28px); }
+.home-card .btn { min-height: min(7.2cqh, 60px); font-size: min(2.8cqh, 23px); padding: 0 min(3cqh, 26px); }
+.home-card .btn-row { gap: min(1.4cqh, 12px); }

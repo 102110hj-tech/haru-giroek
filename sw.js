@@ -4,7 +4,7 @@
 //
 // ★ 앱 파일을 고쳐서 다시 올릴 때는 아래 VERSION 숫자를 1 올려 주세요.
 //   그래야 태블릿이 새 파일을 받아 갑니다. (파일을 새로 만들면 FILES 목록에도 넣어 주세요.)
-const VERSION = 1;
+const VERSION = 2;
 const CACHE = `haru-app-v${VERSION}`;
 const FILES = [
   "./",
@@ -50,6 +50,8 @@ const FILES = [
   "assets/animals/tiger.webp",
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png",
+  "assets/video/home-poster.webp",
+  "assets/video/home.mp4",
   "css/base.css",
   "css/tokens.css",
   "index.html",
@@ -95,7 +97,30 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // 영상은 조각(Range)으로 달라고 하므로, 저장해 둔 영상에서 그 조각만 잘라 줍니다
+  if (req.headers.has('range')) { event.respondWith(rangeFromCache(req)); return; }
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req)),
   );
 });
+
+async function rangeFromCache(req) {
+  const hit = await caches.match(req.url, { ignoreSearch: true });
+  if (!hit) return fetch(req);
+  const buf = await hit.arrayBuffer();
+  const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
+  const size = buf.byteLength;
+  let start = m && m[1] !== '' ? Number(m[1]) : 0;
+  let end = m && m[2] !== '' ? Number(m[2]) : size - 1;
+  if (m && m[1] === '' && m[2] !== '') { start = size - Number(m[2]); end = size - 1; }   // bytes=-500
+  end = Math.min(end, size - 1);
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': hit.headers.get('Content-Type') || 'video/mp4',
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
