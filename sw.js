@@ -4,7 +4,7 @@
 //
 // ★ 앱 파일을 고쳐서 다시 올릴 때는 아래 VERSION 숫자를 1 올려 주세요.
 //   그래야 태블릿이 새 파일을 받아 갑니다. (파일을 새로 만들면 FILES 목록에도 넣어 주세요.)
-const VERSION = 8;
+const VERSION = 9;
 const CACHE = `haru-app-v${VERSION}`;
 const FILES = [
   "./",

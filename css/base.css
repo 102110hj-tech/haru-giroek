@@ -844,3 +844,23 @@ input, textarea { user-select: text; font: inherit; color: inherit; }
   .sky-cloud.c1, .sky-cloud.c2 { width: 26vw; } .sky-cloud.c4, .sky-cloud.c5 { width: 32vw; }
   .sky-cloud.c3, .sky-cloud.c6 { width: 22vw; } .sky-spark { font-size: 3vw; } .sky-drop { width: 3.2vw; }
 }
+
+/* ===== 처음 화면: '마음' 글자 위에 여백 =====
+   영상을 화면 위에서 --home-top 만큼 내려 놓고, 그 위는 영상 윗부분과 같은 색으로 채워요.
+   영상 가장자리는 살짝 흐리게 섞고, 인사 카드가 화면 아래로 잘리지 않게 영상 크기에 위 한계를 둡니다. */
+.home {
+  --home-top: clamp(48px, 12vh, 130px);
+  background: linear-gradient(180deg, #faefe6 0%, #f9e9da 40%, #fdf4de 70%, #c9c59c 100%);
+}
+.home-stage {
+  top: var(--home-top); transform: translateX(-50%);
+  width: min(
+    max(100vw, calc((100vh - var(--home-top)) * 16 / 9)),
+    calc((100vh - var(--home-top)) / 0.82 * 16 / 9)
+  );
+}
+.home-video {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%), linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask-image: linear-gradient(180deg, transparent 0, #000 7%), linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
