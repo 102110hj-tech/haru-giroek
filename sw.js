@@ -1,0 +1,101 @@
+// ===== 오프라인용 서비스 워커 (PRD 12장) =====
+// 앱 파일을 태블릿에 저장해 두고, 인터넷이 없어도 열리게 합니다.
+// 학생 데이터는 여기서 다루지 않습니다 (일기는 IndexedDB에만 있어요). 외부로 아무것도 보내지 않습니다.
+//
+// ★ 앱 파일을 고쳐서 다시 올릴 때는 아래 VERSION 숫자를 1 올려 주세요.
+//   그래야 태블릿이 새 파일을 받아 갑니다. (파일을 새로 만들면 FILES 목록에도 넣어 주세요.)
+const VERSION = 1;
+const CACHE = `haru-app-v${VERSION}`;
+const FILES = [
+  "./",
+  "assets/animals/bear.webp",
+  "assets/animals/cat.webp",
+  "assets/animals/deer.webp",
+  "assets/animals/elephant.webp",
+  "assets/animals/fox.webp",
+  "assets/animals/hedgehog.webp",
+  "assets/animals/koala.webp",
+  "assets/animals/lion.webp",
+  "assets/animals/monkey.webp",
+  "assets/animals/otter.webp",
+  "assets/animals/panda.webp",
+  "assets/animals/penguin.webp",
+  "assets/animals/pig.webp",
+  "assets/animals/puppy.webp",
+  "assets/animals/rabbit.webp",
+  "assets/animals/redpanda.webp",
+  "assets/animals/sheep.webp",
+  "assets/animals/sloth.webp",
+  "assets/animals/small/bear.webp",
+  "assets/animals/small/cat.webp",
+  "assets/animals/small/deer.webp",
+  "assets/animals/small/elephant.webp",
+  "assets/animals/small/fox.webp",
+  "assets/animals/small/hedgehog.webp",
+  "assets/animals/small/koala.webp",
+  "assets/animals/small/lion.webp",
+  "assets/animals/small/monkey.webp",
+  "assets/animals/small/otter.webp",
+  "assets/animals/small/panda.webp",
+  "assets/animals/small/penguin.webp",
+  "assets/animals/small/pig.webp",
+  "assets/animals/small/puppy.webp",
+  "assets/animals/small/rabbit.webp",
+  "assets/animals/small/redpanda.webp",
+  "assets/animals/small/sheep.webp",
+  "assets/animals/small/sloth.webp",
+  "assets/animals/small/squirrel.webp",
+  "assets/animals/small/tiger.webp",
+  "assets/animals/squirrel.webp",
+  "assets/animals/tiger.webp",
+  "assets/icons/icon-192.png",
+  "assets/icons/icon-512.png",
+  "css/base.css",
+  "css/tokens.css",
+  "index.html",
+  "js/core/date.js",
+  "js/core/idle.js",
+  "js/core/password.js",
+  "js/core/router.js",
+  "js/core/store.js",
+  "js/data/animals.js",
+  "js/data/emotions.js",
+  "js/data/prompts.js",
+  "js/diary.js",
+  "js/main.js",
+  "js/moods.js",
+  "js/screens/calendar.js",
+  "js/screens/draw.js",
+  "js/screens/finish.js",
+  "js/screens/guess.js",
+  "js/screens/home.js",
+  "js/screens/pick.js",
+  "js/screens/review.js",
+  "js/screens/setup.js",
+  "js/screens/teacher.js",
+  "js/screens/write.js",
+  "js/ui.js",
+  "js/wrapup-file.js",
+  "manifest.webmanifest",
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('haru-app-') && k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+// 저장해 둔 파일을 먼저 쓰고, 없으면 인터넷에서 받아옵니다. (같은 주소의 GET만)
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req)),
+  );
+});

@@ -1,0 +1,64 @@
+/* ===== 하루 기록 디자인 규칙 (색, 크기, 모서리) =====
+   색이나 크기를 바꾸고 싶으면 이 파일만 고치면 앱 전체에 반영됩니다. */
+:root {
+  /* 바탕: 크림색과 연한 살구색 */
+  --bg: #fff8ee;
+  --bg-warm: #ffefe0;
+  --card: #fffdf9;
+  --line: #f0dcc6;
+
+  /* 글자 */
+  --text: #4a3b30;        /* 진한 갈색: 본문 */
+  --text-soft: #7d6a5a;   /* 연한 갈색: 설명 (바탕 대비 4.5:1 이상) */
+
+  /* 주 버튼 (살구 계열, 흰 글자 대비 4.5:1 이상) */
+  --primary: #b9563b;
+  --primary-press: #9e4730;
+  --primary-soft: #ffd9c4;
+
+  /* 파스텔 */
+  --butter: #fff0b8;
+  --peach: #ffd6bd;
+  --pink: #fad4dc;
+  --mint: #cdebd9;
+  --sky: #cfe3f5;
+  --lavender: #e3d9f5;
+  --rose: #f7cfc8;
+
+  /* 감정 색 (색만으로 구분하지 않고 표정 + 글자와 함께 씁니다) */
+  --emo-joy: var(--butter);       /* 기쁨 */
+  --emo-happy: var(--pink);       /* 행복 */
+  --emo-excited: var(--peach);    /* 신남 */
+  --emo-calm: var(--mint);        /* 보통 */
+  --emo-sad: var(--sky);          /* 슬픔 */
+  --emo-angry: var(--rose);       /* 화남 */
+  --emo-worry: var(--lavender);   /* 걱정 */
+
+  /* 교사 화면의 부드러운 주의 표시 */
+  --care: #e9a23b;
+  --care-soft: #fdf0d9;
+
+  /* 모서리 */
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  /* 크기: 손가락으로 누르기 쉬운 크기 (최소 56px) */
+  --touch: 64px;
+  --touch-min: 56px;
+  --gap: 16px;
+  --pad: 24px;
+
+  /* 글자 크기 */
+  --fs-sm: 18px;
+  --fs-md: 22px;
+  --fs-lg: 28px;
+  --fs-xl: 36px;
+
+  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+
+  --shadow: 0 4px 14px rgba(150, 100, 60, 0.12);
+  --shadow-press: 0 1px 4px rgba(150, 100, 60, 0.18);
+  --ease: cubic-bezier(0.3, 0.7, 0.4, 1);
+}
