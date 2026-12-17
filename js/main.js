@@ -1,4 +1,4 @@
-// ===== 하루 기록 시작 파일 =====
+// ===== 마음 기록장 시작 파일 =====
 import { register, start, nav, h } from './core/router.js';
 import { createIdle } from './core/idle.js';
 import { onDayChange, todayKey } from './core/date.js';

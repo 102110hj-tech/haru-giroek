@@ -11,7 +11,7 @@ import { needsCare } from './ui.js';
 
 export const FILE_VERSION = 1;
 
-export const fileName = e => `하루기록_${e.date}_${String(e.no).padStart(2, '0')}번.html`;
+export const fileName = e => `마음기록장_${e.date}_${String(e.no).padStart(2, '0')}번.html`;
 
 const blobToDataUrl = blob => new Promise((resolve, reject) => {
   const r = new FileReader();
@@ -65,7 +65,7 @@ export async function buildFile(e) {
   const html = `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>하루 기록 ${esc(d.date)} ${esc(d.no)}번</title>
+<title>마음 기록장 ${esc(d.date)} ${esc(d.no)}번</title>
 <style>
 body{margin:0;background:#fff8ee;color:#4a3b30;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
 main{max-width:760px;margin:24px auto;padding:28px;background:#fffdf9;border:3px solid ${d.care ? '#e9a23b' : '#f0dcc6'};border-radius:24px}
