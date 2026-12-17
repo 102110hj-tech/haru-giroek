@@ -54,6 +54,7 @@ async function show(name, params, dir, first = false) {
     setTimeout(() => old.remove(), 400);   // 애니메이션이 꺼진 기기 대비
   }
   root.append(el);
+  fitToPage(el);
   currentEl = el; currentScreen = screen;
   stack.push({ name, params });
   listeners.forEach(fn => fn(name, params));
@@ -123,7 +124,8 @@ function bookBackground(kind) {
 // layout.fill : 일기장을 화면 가득 (그림판, 교사 화면처럼 내용이 큰 곳). 없으면 내용 크기에 맞춰 줄었다 늘었다
 // layout.scene: 'meadow' 면 들판 그림 배경
 // 위쪽 버튼 줄(.screen-head)은 일기장 바깥에 두고, 나머지 내용만 일기장 안에 넣습니다.
-function dress(el, { book = 'page', fill = false, scene } = {}) {
+function dress(el, { book = 'page', fill = false, scene, scroll = false } = {}) {
+  if (scroll) el.classList.add('scroll-screen');      // 원래 길어서 넘겨 보는 화면 (줄이지 않음)
   if (scene) el.classList.add('scene-' + scene);
   if (book === 'none') return;
   el.classList.add('book-screen', 'book-' + book);
@@ -139,4 +141,30 @@ function dress(el, { book = 'page', fill = false, scene } = {}) {
   wrap.className = 'book-wrap';
   wrap.append(bookEl);
   el.append(wrap);
+}
+
+// ----- 내용이 화면(일기장)보다 길면 살짝 줄여서 한눈에 보이게 -----
+// 작은 태블릿이나 PC 창에서 아래 칸이 잘려 보이는 것을 막아요. 줄이는 한계는 70%이고,
+// 그래도 길면 그때는 위아래로 넘겨 봐요. 교사 화면처럼 원래 넘겨 보는 화면과 그림판은 빼요.
+const FIT_MIN = 0.7;
+function fitToPage(el) {
+  const body = el.querySelector('.book-inner > .screen-body') || el.querySelector(':scope > .screen-body');
+  if (!body || el.classList.contains('scroll-screen') || body.querySelector('canvas')) return;
+  let busy = false;
+  const fit = () => {
+    if (busy || !body.isConnected) return;
+    busy = true;
+    body.style.setProperty('--fit', '1');
+    for (let i = 0; i < 3; i++) {                     // 칸 사이 간격은 줄지 않으니 두세 번 맞춰 봐요
+      const room = body.clientHeight, need = body.scrollHeight;
+      if (need <= room + 1) break;
+      const cur = parseFloat(body.style.getPropertyValue('--fit')) || 1;
+      body.style.setProperty('--fit', String(Math.max(FIT_MIN, cur * (room / need) * 0.99)));
+    }
+    requestAnimationFrame(() => { busy = false; });
+  };
+  requestAnimationFrame(fit);
+  setTimeout(fit, 900);                               // 글꼴·그림이 늦게 뜬 뒤 한 번 더
+  new ResizeObserver(fit).observe(body);
+  new MutationObserver(fit).observe(body, { childList: true, subtree: true, characterData: true });
 }

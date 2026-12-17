@@ -59,6 +59,9 @@ export const setup = {
           h('p.hint', '학생 이름은 저장하지 않아요. 번호만 정해요.'),
           h('div.num-grid', numBtns),
         ),
+      ),
+      // 저장 버튼은 일기장 아래에 늘 보이게 (내용이 길어도 가려지지 않게)
+      h('div.screen-foot.setup-foot',
         msg,
         h('button.btn.btn-primary.btn-big', { onclick: () => save().catch(e => { msg.textContent = '저장하지 못했어요: ' + e.message; }) }, '저장하기'),
       ),

@@ -120,7 +120,7 @@ function entryWithReaction(entry) {
 }
 
 export const teacher = {
-  layout: { book: 'page', fill: true },
+  layout: { book: 'page', fill: true, scroll: true },
   async render() {
     const [s, entries] = await Promise.all([getSettings(), allEntries()]);
     const today = todayKey();
@@ -200,7 +200,7 @@ export const bigview = {
 // ① 파일 만들기 → ② 선생님 PC로 보내기(퀵 쉐어) 또는 태블릿에 저장 → ③ "보냈어요" 확인 → 앱에서 일기 삭제
 // 기분 기록(동물, 감정, 내일 목표)은 남겨서 달력과 목표 돌아보기에 씁니다.
 export const wrapup = {
-  layout: { book: 'page', fill: true },
+  layout: { book: 'page', fill: true, scroll: true },
   async render({ date }) {
     const e = (await allEntries()).find(x => x.date === date);
     if (!e) { setTimeout(() => nav.back()); return h('section'); }

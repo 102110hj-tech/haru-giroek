@@ -386,7 +386,7 @@ input, textarea { user-select: text; font: inherit; color: inherit; }
 .bar-track { height: 18px; background: #f3e9dd; border-radius: var(--r-pill); overflow: hidden; }
 .bar-fill { display: block; height: 100%; border-radius: var(--r-pill); }
 .bar-num { text-align: right; }
-@media (orientation: portrait) {
+@media (max-aspect-ratio: 4/3) {
   .cal-body { flex-direction: column; align-items: stretch; }
 }
 .review-list { grid-template-columns: 1fr; display: grid; gap: 12px; width: 100%; }
@@ -525,7 +525,7 @@ input, textarea { user-select: text; font: inherit; color: inherit; }
 .book-clip { right: 10%; top: -32px; width: 30px; height: 78px; transform: rotate(18deg); }
 
 /* 세로 화면에서는 펼친 두 쪽도 한 장 공책처럼 (가운데 접힘이 글자를 가르지 않게) */
-@media (orientation: portrait) {
+@media (max-aspect-ratio: 4/3) {
   .book-spread .book { min-width: 0; padding: 44px 40px 34px 84px; }
   .book-bg.spread .left, .book-bg.spread .book-spine { display: none; }
   .book-bg.spread .right { left: 0; border-radius: 12px 22px 22px 12px; }
@@ -537,7 +537,7 @@ input, textarea { user-select: text; font: inherit; color: inherit; }
 }
 
 /* ----- 펼친 두 쪽: 내용이 가운데 접힘을 넘지 않게 왼쪽 쪽 / 오른쪽 쪽으로 나눔 ----- */
-@media (orientation: landscape) {
+@media (min-aspect-ratio: 4/3) {
   .book-spread .buddy { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8.4vw; width: 100%; align-items: center; }
   .book-spread .buddy img { justify-self: center; }
   .book-spread .buddy .bubble { justify-self: center; max-width: 100%; }
@@ -638,7 +638,7 @@ input, textarea { user-select: text; font: inherit; color: inherit; }
 
 /* ======================= 움직임(애니메이션) ======================= */
 @keyframes picked { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-8px) scale(1.06); } 100% { transform: translateY(-3px) scale(1); } }
-@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: none; } }   /* 아래로 밀지 않아야 화면 맞춤 계산이 정확해요 */
 @keyframes book-open { from { opacity: 0; transform: perspective(1200px) rotateX(8deg) translateY(26px) scale(0.96); } to { opacity: 1; transform: none; } }
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-2deg); } }
 @keyframes bubble-in { from { opacity: 0; transform: scale(0.6) translateY(10px); } 70% { transform: scale(1.05); } to { opacity: 1; transform: none; } }
@@ -701,3 +701,71 @@ input, textarea { user-select: text; font: inherit; color: inherit; }
 :is(.choice-list, .animal-grid, .emotion-grid, .word-grid, .review-list, .num-grid, .btn-row, .phrases) > :nth-child(19) { animation-delay: 745ms; }
 :is(.choice-list, .animal-grid, .emotion-grid, .word-grid, .review-list, .num-grid, .btn-row, .phrases) > :nth-child(20) { animation-delay: 780ms; }
 .buddy.wave img { animation: wave 1.6s ease-in-out 2, bob 3.2s 3.2s ease-in-out infinite; }   /* 손 흔든 뒤 둥실둥실 */
+
+/* ======================= 작은 화면 (키가 작은 태블릿·PC 창) ======================= */
+/* 화면 높이가 낮으면 글자·버튼·여백·일기장 꾸밈을 차례로 줄여서 글자가 잘리지 않게 합니다. */
+@media (max-height: 740px) {
+  :root { --touch: 56px; --gap: 12px; --pad: 16px; --fs-sm: 16px; --fs-md: 19px; --fs-lg: 24px; --fs-xl: 30px; }
+  .book-page .book { padding: 28px 32px 20px 80px; }
+  .book-spread .book { padding: 32px 3.6vw 20px; }
+  .book-wrap { padding-top: 8px; }
+  .book-screen .btn-big { min-height: 56px; padding: 0 26px; }
+  .btn-big { min-height: 64px; padding: 0 32px; }
+  .choice { min-height: 58px; padding: 8px 16px; }
+  .word-btn { min-height: 56px; }
+  .emotion-btn .face { font-size: 40px; }
+  .bubble { padding: 12px 18px; }
+  .book-screen .screen-head { margin-bottom: 4px; }
+  .book-bg.page .book-rings i, .book-bg.spread .book-rings i { width: 44px; height: 17px; border-width: 5px; }
+  .book-bg.page .book-rings { left: -16px; }
+  .book-margin { left: 56px; }
+  .book-bg.page .book-doodle.star { left: 70px; }
+}
+@media (max-height: 600px) {
+  :root { --touch: 50px; --gap: 10px; --pad: 12px; --fs-sm: 15px; --fs-md: 17px; --fs-lg: 21px; --fs-xl: 26px; }
+  .book-page .book { padding: 20px 24px 14px 70px; }
+  .book-spread .book { padding: 24px 3vw 14px; }
+  .book-wrap { padding: 4px 34px 2px 24px; }
+  .book-screen .btn-big { min-height: 50px; padding: 0 22px; }
+  .btn-big { min-height: 56px; padding: 0 26px; }
+  .choice { min-height: 50px; }
+  .word-btn { min-height: 50px; }
+  .emotion-btn .face { font-size: 34px; }
+  .book-screen .buddy img { width: min(160px, 22vh) !important; height: min(160px, 22vh) !important; }
+  .book-tape, .book-clip, .book-doodle.cloud { display: none; }
+  .book-ribbon { height: 70px; }
+  .book-tab { width: 22px; right: -22px; height: 52px; }
+  .book-tab.t2 { top: calc(14% + 60px); }
+}
+/* 폭이 좁은 가로 창: 펼친 두 쪽 사이 간격을 줄여요 */
+@media (min-aspect-ratio: 4/3) and (max-width: 900px) {
+  .book-spread .buddy, .book-spread .choice-list, .book-spread .cal-body { column-gap: 7vw; gap: 7vw; }
+  .book-spread .book { padding-left: 2.4vw; padding-right: 2.4vw; }
+}
+
+/* 처음 설정: 가로 화면에서는 비밀번호 칸과 번호 칸을 나란히 (세로로 쌓으면 길어서 잘려 보여요) */
+@media (min-aspect-ratio: 4/3) {
+  .setup-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; align-content: center; width: 100%; }
+  .setup-body > .setup-card { max-width: none; height: 100%; }
+  .setup-body > :not(.setup-card) { grid-column: 1 / -1; justify-self: center; }
+  .setup-body:has(.setup-card + .setup-card) .num-grid { grid-template-columns: repeat(5, 1fr); }
+  .setup-body .num-btn { min-height: 46px; }
+}
+/* 가로라도 거의 정사각형인 창(4:3보다 좁음)은 세로 화면처럼 한 장 공책으로 */
+@media (max-aspect-ratio: 4/3) and (max-height: 740px) { .book-spread .book { padding: 28px 32px 20px 80px; } }
+@media (max-aspect-ratio: 4/3) and (max-height: 600px) { .book-spread .book { padding: 20px 24px 14px 70px; } }
+
+/* 내용이 길면 router.js 의 fitToPage 가 --fit 값(0.7~1)으로 살짝 줄여요 */
+.screen-body > * { zoom: var(--fit, 1); }
+/* 일기장 안 낱말·고르는 칸은 폭에 맞춰 칸 수를 정해요 (좁은 창에서 줄이 너무 많아지지 않게) */
+.book-screen .word-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.book-page .choice-list:not(.review-list) { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+@media (max-aspect-ratio: 4/3) { .book-spread .choice-list { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } }
+.setup-foot .form-msg { flex: 1; margin: 0; color: var(--primary); font-weight: 700; }
+/* 달력 칸은 정사각형이라 폭이 넓으면 아래가 잘려요: 화면 높이에 맞춰 달력 폭을 제한 */
+@media (max-aspect-ratio: 4/3) { .book-screen .cal-main { flex: none; width: min(100%, 66vh); align-self: center; } }
+@media (min-aspect-ratio: 4/3) { .book-screen .cal-main { max-width: 88vh; } }
+.book-screen .num-grid { grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)) !important; }
+.book-screen .num-btn { min-height: 48px; }
+.scene-meadow .animal-grid { padding: 4px 0 0; }
+.book-screen .draw-wrap { min-height: 0; }
