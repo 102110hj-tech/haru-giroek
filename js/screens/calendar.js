@@ -64,6 +64,7 @@ function dayDetail(m) {
 }
 
 export const calendar = {
+  layout: { book: 'spread', fill: true },      // 왼쪽 달력, 오른쪽 설명
   async render({ offset = 0 } = {}) {
     const moods = await allMoods();
     const byDate = new Map(moods.map(m => [m.date, m]));

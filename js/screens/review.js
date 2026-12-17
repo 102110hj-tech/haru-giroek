@@ -17,6 +17,7 @@ export async function pendingReview() {
 }
 
 export const review = {
+  layout: { book: 'none', scene: 'meadow' },     // 들판 배경
   async render() {
     const d = current();
     const p = await pendingReview();

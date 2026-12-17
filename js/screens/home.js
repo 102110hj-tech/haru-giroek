@@ -26,7 +26,7 @@ function teacherCorner() {
 }
 
 export const home = {
-  noBook: true,                // 처음 화면은 영상 배경이라 일기장 배경을 쓰지 않아요
+  layout: { book: 'none' },                       // 영상 배경
   async render() {
     const s = await getSettings();
     const no = s.studentNo;

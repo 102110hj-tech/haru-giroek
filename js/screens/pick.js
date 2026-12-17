@@ -8,6 +8,7 @@ import { buddy, stepFrame, goPrev } from '../ui.js';
 
 // ----- 오늘의 동물 고르기 (A-01 ~ A-03) -----
 export const animal = {
+  layout: { book: 'none', scene: 'meadow' },
   async render() {
     const d = current();
     await update({ step: 'animal' });
@@ -33,6 +34,7 @@ export const animal = {
 
 // ----- 왜 이 동물을 골랐어? (A-05) -----
 export const reason = {
+  layout: { book: 'spread' },                     // 펼친 두 쪽: 왼쪽 동물, 오른쪽 말풍선
   async render() {
     const d = current();
     await update({ step: 'reason' });

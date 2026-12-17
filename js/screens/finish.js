@@ -8,6 +8,7 @@ import { getSettings } from '../core/store.js';
 
 // ----- 내일 이어가기 (N-01 ~ N-06): 건너뛸 수 없음 -----
 export const tomorrow = {
+  layout: { book: 'spread' },
   async render() {
     const d = current();
     await update({ step: 'tomorrow' });
@@ -75,6 +76,7 @@ export const done = {
 
 // ----- 내 오늘 일기 (M-01 ~ M-03) -----
 export const mine = {
+  layout: { book: 'page', fill: true },
   async render() {
     const [e, s] = await Promise.all([todayEntry(), getSettings()]);
     if (!e) { setTimeout(() => nav.home()); return h('section'); }

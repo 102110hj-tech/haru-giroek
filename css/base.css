@@ -448,88 +448,104 @@ input, textarea { user-select: text; font: inherit; color: inherit; }
 .home-card .btn { min-height: min(7.2cqh, 60px); font-size: min(2.8cqh, 23px); padding: 0 min(3cqh, 26px); }
 .home-card .btn-row { gap: min(1.4cqh, 12px); }
 
-/* ======================= 일기장 배경 (처음 화면 말고 모든 화면) ======================= */
-/* 화면 위쪽 버튼 줄(이전 / 처음으로)은 책 바깥 위에, 나머지 내용은 펼친 책 안에 놓입니다.
-   가로: 왼쪽 줄 공책 + 오른쪽 모눈 공책 + 가운데 스프링 / 세로: 모눈 한 장 + 위쪽 스프링 */
-.book-screen {
-  --book-x: 2.4vw;                                        /* 화면 가장자리 ~ 표지 */
-  --book-top: calc(var(--pad) + var(--touch) + 10px);     /* 위쪽 버튼 줄 아래부터 책 */
-  --book-bottom: 16px;
-  --page-in: 4.2vw;                                       /* 표지 ~ 글자 들어가는 곳 */
-  background: #f5ebdf;
-  overflow: hidden;
-  padding: var(--pad) calc(var(--book-x) + var(--page-in)) calc(var(--book-bottom) + 28px);
+/* ======================= 일기장 (처음 화면·들판 화면 말고 모든 화면) ======================= */
+/* 구조: .screen > .screen-head(책 바깥 위) + .book-wrap > .book > (.book-bg 꾸밈 + .book-inner 내용)
+   .book 은 내용 크기에 맞춰 줄었다 늘었다 하고(최대 화면 크기), .book-fill 이면 화면 가득.
+   .book-page : 한 장 공책(왼쪽에 스프링) / .book-spread : 펼친 두 쪽(가운데 스프링) */
+.book-screen { background: radial-gradient(circle at 50% 0%, #fbf3ea, #f1e4d5 70%); overflow: hidden; }
+.book-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 14px 10px 6px; }
+.book {
+  position: relative; display: flex; flex-direction: column;
+  max-width: 100%; max-height: 100%;
 }
-.book-screen > :not(.book-bg) { position: relative; z-index: 1; }
-.book-screen > .screen-head { margin: 0 calc(var(--pad) - var(--book-x) - var(--page-in)) 40px; }
-.book-screen:not(:has(> .screen-head)) { padding-top: calc(var(--book-top) + 30px); }
-.book-screen > .screen-body { overflow-y: auto; justify-content: safe center; padding-bottom: 6px; }
-.book-screen > .screen-body.scroll-body { justify-content: flex-start; }
+.book-page .book { min-width: min(620px, 100%); padding: 44px 48px 34px 92px; }
+.book-spread .book { min-width: min(940px, 100%); padding: 48px 4.2vw 34px; }
+.book-fill .book { width: 100%; height: 100%; }
+.book-inner { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.book-inner > .screen-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; justify-content: safe center; padding: 4px 6px; }
+.book-inner > .screen-body.scroll-body { justify-content: flex-start; }
+.book-inner > .screen-foot { padding-top: 6px; }
 
-.book-bg { position: absolute; inset: var(--book-top) var(--book-x) var(--book-bottom); pointer-events: none; z-index: 0; }
+/* ----- 꾸밈 (누를 수 없음) ----- */
+.book-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .book-bg > * { position: absolute; }
 .book-cover {
   inset: -10px -14px -12px -12px; border-radius: 30px;
   background: linear-gradient(180deg, #e2cbb2, #d4b99c);
   box-shadow: 0 14px 30px rgba(120, 80, 40, 0.22), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
 }
-.book-page {
+.book-page-paper {
   top: 0; bottom: 0; background-color: #fffaf3;
-  box-shadow: 0 2px 0 #efe3d4, 0 4px 0 #e7d8c6, 0 6px 0 #e0cfbb;       /* 종이 여러 장 두께 */
+  box-shadow: 0 2px 0 #efe3d4, 0 4px 0 #e7d8c6, 0 6px 0 #e0cfbb;
 }
-.book-page.left {
-  left: 0; right: 50%; border-radius: 22px 6px 6px 22px;
-  background-image:
-    linear-gradient(90deg, transparent 0, transparent calc(100% - 40px), rgba(150, 110, 70, 0.12) 100%),
-    repeating-linear-gradient(180deg, transparent 0 39px, #e8dccd 39px 40px);
-  background-position: 0 0, 0 70px;
-}
-.book-page.right {
-  left: 50%; right: 0; border-radius: 6px 22px 22px 6px;
-  background-image:
-    linear-gradient(270deg, transparent 0, transparent calc(100% - 40px), rgba(150, 110, 70, 0.12) 100%),
-    linear-gradient(#efe4d6 1px, transparent 1px),
-    linear-gradient(90deg, #efe4d6 1px, transparent 1px);
-  background-size: auto, 30px 30px, 30px 30px;
-  background-position: 0 0, 0 70px, 0 70px;
-}
+.lined { background-image: repeating-linear-gradient(180deg, transparent 0 39px, #ebdfd0 39px 40px); background-position: 0 30px; }
+.grid { background-image: linear-gradient(#f0e6d9 1px, transparent 1px), linear-gradient(90deg, #f0e6d9 1px, transparent 1px); background-size: 30px 30px; background-position: 0 30px; }
+.book-bg .left { left: 0; right: 50%; border-radius: 22px 6px 6px 22px; }
+.book-bg .right { left: 50%; right: 0; border-radius: 6px 22px 22px 6px; }
+.book-bg .single { left: 0; right: 0; border-radius: 12px 22px 22px 12px; }
+.book-bg .left::after, .book-bg .right::after { content: ""; position: absolute; top: 0; bottom: 0; width: 46px; }
+.book-bg .left::after { right: 0; background: linear-gradient(90deg, transparent, rgba(150, 110, 70, 0.13)); }
+.book-bg .right::after { left: 0; background: linear-gradient(270deg, transparent, rgba(150, 110, 70, 0.13)); }
 .book-spine { left: calc(50% - 2px); width: 4px; top: 0; bottom: 0; background: rgba(140, 100, 60, 0.18); }
-.book-rings { left: 50%; top: 9%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 22px; }
+.book-margin { left: 64px; top: 0; bottom: 0; width: 2px; background: rgba(232, 150, 150, 0.45); }   /* 공책 왼쪽 빨간 여백 줄 */
+
+/* 스프링 고리 */
+.book-rings { display: flex; }
 .book-rings i {
-  display: block; width: 64px; height: 18px; border-radius: 10px;
-  background: linear-gradient(180deg, #d9d2ca, #8f877f 55%, #c9c1b8);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  display: block; flex: none; border-radius: 13px; background: transparent;
+  border: 6px solid #a49b92; border-top-color: #cfc8c0; border-bottom-color: #7f776f;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.18);
 }
+.book-bg.spread .book-rings { left: 50%; top: 22px; transform: translateX(-50%); flex-direction: column; gap: 14px; }
+.book-bg.spread .book-rings i { width: 66px; height: 22px; }
+.book-bg.page .book-rings { left: -18px; top: 28px; bottom: 28px; flex-direction: column; justify-content: space-evenly; }
+.book-bg.page .book-rings i { width: 52px; height: 20px; }
+
 .book-ribbon {
-  left: calc(50% + 5%); top: -16px; width: 30px; height: 120px;
+  top: -16px; width: 28px; height: 110px;
   background: linear-gradient(90deg, #efcdb6, #f6dcc8 50%, #e8c2a8);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
   filter: drop-shadow(0 2px 2px rgba(120, 80, 40, 0.2));
 }
-.book-tab { right: -30px; width: 30px; height: 78px; border-radius: 0 10px 10px 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+.book-bg.spread .book-ribbon { left: calc(50% + 70px); }
+.book-bg.page .book-ribbon { right: 18%; }
+.book-tab { right: -30px; width: 30px; height: 70px; border-radius: 0 10px 10px 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
 .book-tab.t1 { top: 14%; background: #f2d6c0; }
-.book-tab.t2 { top: 26%; background: #cfe1e6; }
-.book-tape { height: 34px; background: rgba(236, 220, 190, 0.8); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
-.book-tape.a { left: 10%; top: -16px; width: 150px; transform: rotate(-4deg); }
-.book-tape.b { left: -22px; bottom: 22%; width: 54px; height: 64px; transform: rotate(6deg); }
-.book-doodle { color: #cdb9a3; }
+.book-tab.t2 { top: calc(14% + 82px); background: #cfe1e6; }
+.book-tape { height: 32px; background: rgba(236, 220, 190, 0.85); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.book-tape.a { left: 12%; top: -15px; width: 140px; transform: rotate(-4deg); }
+.book-tape.b { left: -22px; bottom: 18%; width: 52px; height: 60px; transform: rotate(6deg); }
+.book-bg.page .book-tape.b { display: none; }
+.book-doodle { color: #d3c1ad; }
 .book-doodle svg { width: 100%; height: 100%; display: block; }
-.book-doodle.star { left: 5%; top: 6%; width: 42px; height: 42px; transform: rotate(-12deg); }
-.book-doodle.spark { left: 3%; top: 18%; width: 22px; height: 22px; }
-.book-doodle.cloud1 { left: 4%; bottom: 40%; width: 80px; height: 44px; }
-.book-doodle.cloud2 { right: 4%; top: 10%; width: 90px; height: 50px; }
-.book-doodle.star2 { right: 6%; top: 22%; width: 28px; height: 28px; transform: rotate(14deg); }
-.book-doodle.plane { right: 5%; bottom: 5%; width: 90px; height: 70px; }
-.book-clip { right: 13%; top: -34px; width: 34px; height: 86px; transform: rotate(18deg); }
+.book-doodle.star { left: 3%; top: 4%; width: 36px; height: 36px; transform: rotate(-12deg); }
+.book-doodle.cloud { right: 3%; top: 5%; width: 80px; height: 44px; }
+.book-doodle.plane { right: 3%; bottom: 3%; width: 74px; height: 58px; }
+.book-bg.page .book-doodle.star { left: 82px; }
+.book-clip { right: 10%; top: -32px; width: 30px; height: 78px; transform: rotate(18deg); }
 
-/* 세로 화면: 모눈 공책 한 장 + 위쪽 스프링 */
+/* 세로 화면에서는 펼친 두 쪽도 한 장 공책처럼 (가운데 접힘이 글자를 가르지 않게) */
 @media (orientation: portrait) {
-  .book-page.left, .book-spine { display: none; }
-  .book-page.right { left: 0; border-radius: 22px; background-image: linear-gradient(#efe4d6 1px, transparent 1px), linear-gradient(90deg, #efe4d6 1px, transparent 1px); background-size: 30px 30px; }
-  .book-rings { top: -14px; left: 50%; flex-direction: row; gap: 40px; }
-  .book-rings i { width: 18px; height: 46px; background: linear-gradient(90deg, #d9d2ca, #8f877f 55%, #c9c1b8); }
-  .book-ribbon { left: auto; right: 22%; }
-  .book-doodle.cloud1 { bottom: 8%; }
+  .book-spread .book { min-width: 0; padding: 44px 40px 34px 84px; }
+  .book-bg.spread .left, .book-bg.spread .book-spine { display: none; }
+  .book-bg.spread .right { left: 0; border-radius: 12px 22px 22px 12px; }
+  .book-bg.spread .right::after { display: none; }
+  .book-bg.spread .book-rings { left: -18px; top: 28px; bottom: 28px; transform: none; justify-content: space-evenly; gap: 0; }
+  .book-bg.spread .book-rings i { width: 52px; height: 20px; }
+  .book-bg.spread .book-ribbon { left: auto; right: 18%; }
+  .book-bg.spread .book-tape.b { display: none; }
+}
+
+/* ----- 펼친 두 쪽: 내용이 가운데 접힘을 넘지 않게 왼쪽 쪽 / 오른쪽 쪽으로 나눔 ----- */
+@media (orientation: landscape) {
+  .book-spread .buddy { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8.4vw; width: 100%; align-items: center; }
+  .book-spread .buddy img { justify-self: center; }
+  .book-spread .buddy .bubble { justify-self: center; max-width: 100%; }
+  .book-spread .choice-list { column-gap: 8.4vw; max-width: none; width: 100%; }
+  .book-spread .own-input { width: 100%; padding-left: calc(50% + 4.2vw); }
+  .book-spread .screen-foot { padding-left: 0; }
+  .book-spread .cal-body { gap: 8.4vw; }
+  .book-spread .cal-main, .book-spread .cal-side { flex: 1; }
 }
 
 /* ----- 일기장에 어울리는 버튼 ----- */
@@ -538,37 +554,48 @@ input, textarea { user-select: text; font: inherit; color: inherit; }
 .book-screen .btn-primary { background: linear-gradient(180deg, #c66848, #b2553a); border-color: #a74e35; color: #fff; box-shadow: 0 4px 0 #8f432d, 0 6px 12px rgba(150, 80, 40, 0.2); }
 .book-screen .btn-primary:active { box-shadow: 0 1px 0 #8f432d; }
 .book-screen .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
-.book-screen .btn[disabled] { opacity: 0.45; }
-
-/* 고르는 카드: 파스텔 색 차례대로 (그림처럼) */
-.book-screen .choice { border: 0; box-shadow: 0 5px 0 rgba(160, 120, 90, 0.22), 0 8px 14px rgba(150, 100, 60, 0.08); font-weight: 800; }
-.book-screen .choice:nth-child(4n+1) { background: #fbd4c6; }
-.book-screen .choice:nth-child(4n+2) { background: #cfe8d6; }
-.book-screen .choice:nth-child(4n+3) { background: #fdeaa6; }
-.book-screen .choice:nth-child(4n+4) { background: #cfdcf3; }
-.book-screen .choice.choice-own { background: #fdeee4; }
-.book-screen .choice.choice-talk { background: var(--care-soft); }
-.book-screen .choice.selected { outline: 4px solid #8f5a3c; outline-offset: 2px; }
-.book-screen .choice.selected::after { content: " ✓"; }
-.book-screen .card { background: rgba(255, 253, 248, 0.94); }
+.book-screen .card { background: rgba(255, 253, 248, 0.95); }
 .book-screen .bubble { background: #fffdf8; }
-/* 스프링 고리: 가운데를 감싸는 둥근 쇠고리 */
-.book-rings { gap: 18px; }
-.book-rings i {
-  width: 72px; height: 26px; border-radius: 13px; background: transparent;
-  border: 6px solid #a49b92; border-top-color: #cfc8c0; border-bottom-color: #7f776f;
-  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+.book-screen .title, .book-screen .subtitle { color: #5a4232; }
+
+/* 고르는 카드: 파스텔 색 차례대로 (일기장·들판 공통) */
+.book-screen .choice, .scene-meadow .choice { border: 0; box-shadow: 0 5px 0 rgba(160, 120, 90, 0.22), 0 8px 14px rgba(150, 100, 60, 0.08); font-weight: 800; }
+:is(.book-screen, .scene-meadow) .choice:nth-child(4n+1) { background: #fbd4c6; }
+:is(.book-screen, .scene-meadow) .choice:nth-child(4n+2) { background: #cfe8d6; }
+:is(.book-screen, .scene-meadow) .choice:nth-child(4n+3) { background: #fdeaa6; }
+:is(.book-screen, .scene-meadow) .choice:nth-child(4n+4) { background: #cfdcf3; }
+:is(.book-screen, .scene-meadow) .choice.choice-own { background: #fdeee4; }
+:is(.book-screen, .scene-meadow) .choice.choice-talk { background: var(--care-soft); }
+:is(.book-screen, .scene-meadow) .choice.selected { outline: 4px solid #8f5a3c; outline-offset: 2px; }
+:is(.book-screen, .scene-meadow) .choice.selected::after { content: " ✓"; }
+
+/* ======================= 들판 배경 (목표 돌아보기, 동물 고르기, 동물 맞히기) ======================= */
+/* 그림 가운데의 빈 하늘에 내용이 오고, 글자는 흰 반투명 띠 위에 올려 읽기 쉽게 */
+.scene-meadow { background: #fde9dc url("../assets/bg/meadow.webp") center / cover no-repeat; }
+.scene-meadow .btn { background: rgba(255, 255, 255, 0.9); border-color: #f3dcd2; box-shadow: 0 4px 0 #ecd3c6, 0 6px 14px rgba(200, 130, 110, 0.15); }
+.scene-meadow .btn-primary { background: linear-gradient(180deg, #d4708f, #bf5878); border-color: #b4506f; color: #fff; box-shadow: 0 4px 0 #9c4560; }
+.scene-meadow .btn-ghost { background: rgba(255, 255, 255, 0.6); box-shadow: none; }
+.scene-meadow .screen-head .subtitle, .scene-meadow .guess-msg {
+  display: inline-block; padding: 8px 26px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82); color: #6b4a5a; box-shadow: 0 4px 14px rgba(200, 130, 110, 0.15);
 }
-@media (orientation: portrait) {
-  .book-rings i { width: 26px; height: 56px; border-left-color: #cfc8c0; border-right-color: #7f776f; border-top-color: #a49b92; border-bottom-color: #a49b92; background: transparent; }
-}
-/* 가로 화면: 두 줄 카드가 왼쪽 쪽·오른쪽 쪽에 하나씩 놓이도록 가운데를 띄움 */
-@media (orientation: landscape) {
-  .book-screen .choice-list { column-gap: 7vw; max-width: none; width: 100%; }
-}
-/* 그림판·동물 고르기는 공간이 많이 필요해서 책 안쪽 여백을 줄여요 */
-.book-screen:has(canvas.paper), .book-screen:has(.animal-grid) { --page-in: 1.6vw; }
-@media (orientation: landscape) {
-  .book-screen .cal-body { gap: 7vw; }
-  .book-screen .cal-main, .book-screen .cal-side { flex: 1; }
-}
+.scene-meadow .animal-card { background: rgba(255, 255, 255, 0.78); border-color: rgba(255, 255, 255, 0.95); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.scene-meadow .animal-card.selected { background: #ffe1e8; border-color: #d4708f; }
+.scene-meadow .bubble { background: rgba(255, 255, 255, 0.95); }
+.scene-meadow .review-list { max-width: 560px; }
+/* 들판: 제목 띠는 글자 길이만큼 가운데에, 동물 카드는 살짝 비쳐서 들판이 보이게 */
+.scene-meadow .screen-head .subtitle { flex: 0 1 auto !important; margin: 0 auto; font-size: var(--fs-md); }
+.scene-meadow .screen-head:has(.subtitle) { padding-right: calc(var(--touch) + 60px); }   /* 왼쪽 버튼만큼 띄워 제목을 화면 가운데로 */
+.scene-meadow .animal-grid { max-width: 1000px; gap: 14px; padding: 6px 0 10px; }
+.scene-meadow .animal-card { background: rgba(255, 255, 255, 0.6); box-shadow: 0 4px 12px rgba(200, 130, 110, 0.15); }
+.scene-meadow .animal-card:active, .scene-meadow .animal-card:hover { background: rgba(255, 255, 255, 0.85); }
+/* 일기장 안은 공간이 빠듯하니 동물·여백을 화면 높이에 맞춰 조금 줄여요 */
+.book-wrap { padding: 10px 10px 4px; }
+.book-page .book { padding-top: 34px; padding-bottom: 24px; }
+.book-spread .book { padding-top: 38px; padding-bottom: 24px; }
+.book-screen .buddy img { width: min(200px, 24vh) !important; height: min(200px, 24vh) !important; }
+.book-screen .emotion-btn { min-height: min(120px, 14vh); }
+/* 표지·스프링·색인 탭이 화면 밖으로 잘리지 않게 양옆 여유 */
+.book-wrap { padding-left: 30px; padding-right: 42px; }
+/* 크게 보기(전자칠판): 일기장은 글 길이에 맞추되 넉넉한 너비로 */
+.bigview.book-screen .book { min-width: min(1000px, 100%); }

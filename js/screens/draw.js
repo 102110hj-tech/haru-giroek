@@ -11,6 +11,7 @@ const SIZES = [{ label: '가늘게', w: 6 }, { label: '굵게', w: 16 }];
 const PAPER = '#ffffff';
 
 export const draw = {
+  layout: { book: 'page', fill: true },
   async render() {
     const d = current();
     await update({ step: 'draw' });

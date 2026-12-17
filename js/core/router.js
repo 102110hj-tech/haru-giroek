@@ -44,8 +44,7 @@ async function show(name, params, dir, first = false) {
 
   const el = await screen.render(params, nav);
   el.classList.add('screen');
-  // 처음 화면(영상)을 뺀 모든 화면은 펼친 일기장 위에 놓입니다 (screen.noBook 이면 빼기)
-  if (!screen.noBook) { el.classList.add('book-screen'); el.prepend(bookBackground()); }
+  dress(el, screen.layout || {});
   if (dir === 'back') el.classList.add('back-in');
 
   const old = currentEl;
@@ -99,25 +98,45 @@ const DOODLE = {
   plane: '<svg viewBox="0 0 90 70"><path d="M86 4L6 34l26 8 6 22 12-16 20 10z M32 42l54-38" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M38 64c-14 4-26 0-34-6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6"/></svg>',
   clip: '<svg viewBox="0 0 40 100"><path d="M28 30V78a10 10 0 0 1-20 0V22a14 14 0 0 1 28 0v54" fill="none" stroke="#a89a8c" stroke-width="4" stroke-linecap="round"/><path d="M28 30V78a10 10 0 0 1-20 0V22a14 14 0 0 1 28 0v54" fill="none" stroke="#e9e2da" stroke-width="1.5" stroke-linecap="round"/></svg>',
 };
-function bookBackground() {
+function bookBackground(kind) {
   const el = document.createElement('div');
-  el.className = 'book-bg';
+  el.className = 'book-bg ' + kind;
   el.setAttribute('aria-hidden', 'true');
+  const pages = kind === 'spread'
+    ? '<div class="book-page-paper lined left"></div><div class="book-page-paper grid right"></div><div class="book-spine"></div><div class="book-rings"><i></i><i></i><i></i></div>'
+    : '<div class="book-page-paper lined single"></div><div class="book-margin"></div><div class="book-rings">' + '<i></i>'.repeat(7) + '</div>';
   el.innerHTML = `
     <div class="book-cover"></div>
     <div class="book-tab t1"></div><div class="book-tab t2"></div>
-    <div class="book-page left"></div>
-    <div class="book-page right"></div>
-    <div class="book-spine"></div>
-    <div class="book-rings"><i></i><i></i><i></i></div>
+    ${pages}
     <div class="book-ribbon"></div>
     <div class="book-tape a"></div><div class="book-tape b"></div>
     <div class="book-doodle star">${DOODLE.star}</div>
-    <div class="book-doodle spark">${DOODLE.spark}</div>
-    <div class="book-doodle cloud1">${DOODLE.cloud}</div>
-    <div class="book-doodle cloud2">${DOODLE.cloud}</div>
-    <div class="book-doodle star2">${DOODLE.star}</div>
+    <div class="book-doodle cloud">${DOODLE.cloud}</div>
     <div class="book-doodle plane">${DOODLE.plane}</div>
     <div class="book-clip">${DOODLE.clip}</div>`;
   return el;
+}
+
+// ----- 화면 옷 입히기 -----
+// layout.book : 'page'(한 장 공책, 기본) / 'spread'(펼친 두 쪽) / 'none'(일기장 없음)
+// layout.fill : 일기장을 화면 가득 (그림판, 교사 화면처럼 내용이 큰 곳). 없으면 내용 크기에 맞춰 줄었다 늘었다
+// layout.scene: 'meadow' 면 들판 그림 배경
+// 위쪽 버튼 줄(.screen-head)은 일기장 바깥에 두고, 나머지 내용만 일기장 안에 넣습니다.
+function dress(el, { book = 'page', fill = false, scene } = {}) {
+  if (scene) el.classList.add('scene-' + scene);
+  if (book === 'none') return;
+  el.classList.add('book-screen', 'book-' + book);
+  if (fill) el.classList.add('book-fill');
+  const head = el.querySelector(':scope > .screen-head');
+  const inner = document.createElement('div');
+  inner.className = 'book-inner';
+  for (const child of [...el.children]) if (child !== head) inner.append(child);
+  const bookEl = document.createElement('div');
+  bookEl.className = 'book';
+  bookEl.append(bookBackground(book), inner);
+  const wrap = document.createElement('div');
+  wrap.className = 'book-wrap';
+  wrap.append(bookEl);
+  el.append(wrap);
 }

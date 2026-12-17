@@ -120,6 +120,7 @@ function entryWithReaction(entry) {
 }
 
 export const teacher = {
+  layout: { book: 'page', fill: true },
   async render() {
     const [s, entries] = await Promise.all([getSettings(), allEntries()]);
     const today = todayKey();
@@ -181,12 +182,16 @@ export const teacher = {
 
 // ----- 크게 보기 (T-08): 전자칠판 미러링용. 교사 메뉴·감정·내일 목표 없이 일기만 -----
 export const bigview = {
+  layout: { book: 'page' },                      // 일기 길이에 맞춰 일기장 크기가 바뀌어요
   async render({ date }) {
     const e = (await allEntries()).find(x => x.date === date);
     if (!e) { setTimeout(() => nav.back()); return h('section'); }
     return h('section.bigview',
-      h('div.screen-body.scroll-body', entryView(e, { mode: 'big' })),
-      h('button.bigview-close', { onclick: () => nav.back(), 'aria-label': '크게 보기 닫기' }, '✕'),
+      h('div.screen-head',
+        h('div', { style: { flex: 1 } }),
+        h('button.btn', { onclick: () => nav.back(), 'aria-label': '크게 보기 닫기' }, '✕ 닫기'),
+      ),
+      h('div.screen-body', entryView(e, { mode: 'big' })),
     );
   },
 };
@@ -195,6 +200,7 @@ export const bigview = {
 // ① 파일 만들기 → ② 선생님 PC로 보내기(퀵 쉐어) 또는 태블릿에 저장 → ③ "보냈어요" 확인 → 앱에서 일기 삭제
 // 기분 기록(동물, 감정, 내일 목표)은 남겨서 달력과 목표 돌아보기에 씁니다.
 export const wrapup = {
+  layout: { book: 'page', fill: true },
   async render({ date }) {
     const e = (await allEntries()).find(x => x.date === date);
     if (!e) { setTimeout(() => nav.back()); return h('section'); }
@@ -223,8 +229,7 @@ export const wrapup = {
       await deleteEntry(e.date, { keepMood: true });
       const d = await get('drafts', 'current');           // 그날 고치던 임시본도 정리
       if (d?.date === e.date) await discardDraft();
-      el.replaceChildren(
-        el.querySelector(".book-bg"),                    // 일기장 배경은 남겨요
+      el.querySelector(".book-inner").replaceChildren(   // 일기장 안쪽만 바꿔요
         h('div.screen-body',
           h('p.title', '🌙'),
           h('h1.subtitle', `${prettyDate(e.date)} 일기를 정리했어요.`),

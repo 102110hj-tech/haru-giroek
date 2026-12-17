@@ -28,6 +28,7 @@ function lockedView() {
 }
 
 export const guess = {
+  layout: { book: 'none', scene: 'meadow' },
   async render({ next = 'mine' }) {
     const s = await getSettings();
     if (s.guessLock === todayKey()) return lockedView();
@@ -52,7 +53,7 @@ export const guess = {
               ev.currentTarget.classList.add('nope');
               if (wrong >= GUESS_TRIES) {
                 await saveSettings({ guessLock: todayKey() });
-                el.replaceChildren(el.querySelector(".book-bg"), ...lockedView().childNodes);   // 일기장 배경은 남겨요
+                el.replaceChildren(...lockedView().childNodes);
                 return;
               }
               msg.textContent = '음, 이 친구는 아니야. 다시 찾아볼까?';
