@@ -769,3 +769,78 @@ input, textarea { user-select: text; font: inherit; color: inherit; }
 .book-screen .num-btn { min-height: 48px; }
 .scene-meadow .animal-grid { padding: 4px 0 0; }
 .book-screen .draw-wrap { min-height: 0; }
+
+/* ======================= 일기장 뒤 하늘 배경 (router.js skyBackground) ======================= */
+.book-screen {
+  background:
+    radial-gradient(ellipse at 0% 0%, #fdf1df 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 30%, #d9ebf5 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 100%, #fbe0e3 0%, transparent 50%),
+    radial-gradient(ellipse at 95% 100%, #dcefe9 0%, transparent 50%),
+    linear-gradient(120deg, #fcefe0, #f4ece8 45%, #e2eef3);
+}
+.book-screen > .screen-head, .book-screen > .book-wrap { position: relative; z-index: 1; }
+.book-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.book-sky > * { position: absolute; }
+
+/* 구름: 가장자리에 둥실, 천천히 좌우로 흘러가요 */
+.sky-cloud svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(160, 130, 120, 0.12)); }
+.sky-cloud { animation: cloud-float 14s ease-in-out infinite; }
+.sky-cloud.c1 { left: 27%; top: -3%; width: 15vw; animation-duration: 16s; }
+.sky-cloud.c2 { left: 58%; top: -5%; width: 18vw; animation-duration: 19s; animation-delay: -4s; }
+.sky-cloud.c3 { left: -5%; top: 24%; width: 13vw; animation-duration: 15s; animation-delay: -7s; }
+.sky-cloud.c4 { left: -4%; bottom: -6%; width: 20vw; animation-duration: 21s; animation-delay: -2s; }
+.sky-cloud.c5 { right: -4%; bottom: -7%; width: 19vw; animation-duration: 18s; animation-delay: -9s; }
+.sky-cloud.c6 { right: -5%; top: 52%; width: 12vw; animation-duration: 17s; animation-delay: -5s; }
+.sky-cloud.c7 { left: 4%; bottom: 30%; width: 8vw; opacity: 0.8; animation-duration: 13s; animation-delay: -3s; }
+@keyframes cloud-float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2.2vw, -6px); } }
+
+/* 물방울: 살랑살랑 흔들려요 */
+.sky-drop { width: 2.2vw; min-width: 20px; animation: drop-sway 4s ease-in-out infinite; transform-origin: 50% 0; }
+.sky-drop svg { width: 100%; height: auto; display: block; }
+.sky-drop.d1 { left: 25%; top: 3%; }
+.sky-drop.d2 { right: 3%; top: 22%; animation-delay: -1.5s; width: 1.7vw; }
+.sky-drop.d3 { right: 4.5%; top: 50%; animation-delay: -2.5s; width: 1.9vw; }
+.sky-drop.d4 { left: 2%; top: 62%; animation-delay: -0.8s; width: 1.5vw; }
+@keyframes drop-sway { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(6deg) translateY(6px); } }
+
+/* 비눗방울: 아래에서 위로 천천히 떠올라요 */
+.sky-bubble {
+  width: 3vw; height: 3vw; min-width: 22px; min-height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95) 0 12%, rgba(255, 255, 255, 0.15) 30%, rgba(200, 225, 245, 0.25) 70%, rgba(170, 205, 235, 0.55) 100%);
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.8), 0 2px 6px rgba(140, 180, 210, 0.2);
+  animation: bubble-up 13s linear infinite; opacity: 0;
+}
+.sky-bubble.b1 { left: 41%; animation-delay: 0s; }
+.sky-bubble.b2 { left: 88%; animation-delay: -3s; width: 2.2vw; height: 2.2vw; }
+.sky-bubble.b3 { left: 97%; animation-delay: -6s; width: 3.6vw; height: 3.6vw; }
+.sky-bubble.b4 { left: 6%; animation-delay: -8s; width: 2vw; height: 2vw; }
+.sky-bubble.b5 { left: 70%; animation-delay: -10s; width: 1.6vw; height: 1.6vw; }
+.sky-bubble.b6 { left: 15%; animation-delay: -4.5s; width: 2.6vw; height: 2.6vw; }
+@keyframes bubble-up {
+  0% { top: 105%; opacity: 0; transform: translateX(0); }
+  10% { opacity: 1; }
+  50% { transform: translateX(16px); }
+  90% { opacity: 1; }
+  100% { top: -8%; opacity: 0; transform: translateX(-10px); }
+}
+
+/* 반짝이: 반짝반짝 */
+.sky-spark { font-style: normal; color: #fff; text-shadow: 0 0 6px rgba(255, 236, 170, 0.9); font-size: 2vw; animation: spark-twinkle 2.6s ease-in-out infinite; }
+.sky-spark.s1 { left: 2%; top: 68%; } .sky-spark.s2 { left: 22%; top: 18%; animation-delay: -0.6s; font-size: 1.2vw; }
+.sky-spark.s3 { right: 2%; top: 14%; animation-delay: -1.2s; } .sky-spark.s4 { right: 1.5%; top: 75%; animation-delay: -1.8s; font-size: 1.3vw; }
+.sky-spark.s5 { left: 50%; top: 2%; animation-delay: -0.9s; font-size: 1.1vw; } .sky-spark.s6 { left: 4%; top: 12%; animation-delay: -2.1s; font-size: 1vw; }
+.sky-spark.s7 { right: 30%; bottom: 1%; animation-delay: -1.4s; font-size: 1.2vw; }
+@keyframes spark-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+
+/* 날리는 종잇조각: 팔랑팔랑 */
+.sky-paper { width: 3.6vw; height: 2.4vw; min-width: 30px; min-height: 20px; background: linear-gradient(135deg, #fffaf0, #f1e6d2); border-radius: 2px 6px 2px 8px; box-shadow: 0 2px 4px rgba(150, 120, 90, 0.18); animation: paper-flutter 6s ease-in-out infinite; }
+.sky-paper.p1 { right: 20%; top: 4%; }
+.sky-paper.p2 { left: 1.5%; top: 47%; animation-delay: -3s; }
+@keyframes paper-flutter { 0%, 100% { transform: translate(0, 0) rotate(-20deg); } 25% { transform: translate(8px, 6px) rotate(-8deg) skewX(8deg); } 50% { transform: translate(14px, 0) rotate(-24deg); } 75% { transform: translate(6px, -6px) rotate(-12deg) skewX(-6deg); } }
+
+/* 세로 화면에서는 구름을 조금 더 크게 */
+@media (orientation: portrait) {
+  .sky-cloud.c1, .sky-cloud.c2 { width: 26vw; } .sky-cloud.c4, .sky-cloud.c5 { width: 32vw; }
+  .sky-cloud.c3, .sky-cloud.c6 { width: 22vw; } .sky-spark { font-size: 3vw; } .sky-drop { width: 3.2vw; }
+}

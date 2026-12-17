@@ -140,6 +140,7 @@ function dress(el, { book = 'page', fill = false, scene, scroll = false } = {}) 
   const wrap = document.createElement('div');
   wrap.className = 'book-wrap';
   wrap.append(bookEl);
+  el.prepend(skyBackground());
   el.append(wrap);
 }
 
@@ -167,4 +168,28 @@ function fitToPage(el) {
   setTimeout(fit, 900);                               // 글꼴·그림이 늦게 뜬 뒤 한 번 더
   new ResizeObserver(fit).observe(body);
   new MutationObserver(fit).observe(body, { childList: true, subtree: true, characterData: true });
+}
+
+// ----- 일기장 뒤 하늘 배경: 파스텔 구름, 물방울, 비눗방울, 반짝이, 날리는 종이 (모두 천천히 움직여요) -----
+const CLOUD_COLORS = { mint: '#cfeee2', pink: '#f9d3d8', blue: '#cfe4f3', cream: '#fbe9c9' };
+function cloudSvg(color) {
+  const c = CLOUD_COLORS[color];
+  return `<svg viewBox="0 0 220 130" aria-hidden="true"><defs><linearGradient id="cg-${color}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.55" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0.85"/></linearGradient></defs>
+    <g fill="url(#cg-${color})"><circle cx="70" cy="80" r="42"/><circle cx="112" cy="58" r="52"/><circle cx="160" cy="80" r="40"/>
+    <circle cx="38" cy="98" r="28"/><circle cx="188" cy="100" r="26"/><rect x="38" y="84" width="150" height="42" rx="21"/></g></svg>`;
+}
+const DROP_SVG = '<svg viewBox="0 0 40 56" aria-hidden="true"><defs><radialGradient id="dg" cx="0.38" cy="0.62" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d7ecfa"/><stop offset="1" stop-color="#a9cfe9"/></radialGradient></defs><path d="M20 2 C26 16 38 28 38 38 A18 18 0 0 1 2 38 C2 28 14 16 20 2Z" fill="url(#dg)" stroke="#9cc4e0" stroke-width="1.2"/><ellipse cx="13" cy="38" rx="4" ry="7" fill="#fff" opacity="0.85"/></svg>';
+function skyBackground() {
+  const sky = document.createElement('div');
+  sky.className = 'book-sky';
+  sky.setAttribute('aria-hidden', 'true');
+  const clouds = [['mint', 'c1'], ['pink', 'c2'], ['blue', 'c3'], ['cream', 'c4'], ['blue', 'c5'], ['pink', 'c6'], ['mint', 'c7']];
+  sky.innerHTML =
+    clouds.map(([color, pos]) => `<div class="sky-cloud ${pos}">${cloudSvg(color)}</div>`).join('') +
+    [1, 2, 3, 4].map(i => `<div class="sky-drop d${i}">${DROP_SVG}</div>`).join('') +
+    [1, 2, 3, 4, 5, 6].map(i => `<i class="sky-bubble b${i}"></i>`).join('') +
+    [1, 2, 3, 4, 5, 6, 7].map(i => `<i class="sky-spark s${i}">✦</i>`).join('') +
+    [1, 2].map(i => `<i class="sky-paper p${i}"></i>`).join('');
+  return sky;
 }
